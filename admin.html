@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم ماجنتو عربي</title>
+<style>
+body{font-family:Tahoma,sans-serif;max-width:760px;margin:auto;padding:16px;color:#2b2b33}
+input,textarea,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+button{font:inherit;background:#f26322;color:#fff;border:0;border-radius:8px;padding:8px 18px;margin:4px;cursor:pointer}
+.item{border:1px solid #eee;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>لوحة التحكم</h1>
+<p id="st" role="status"></p>
+<form id="login"><input id="em" type="email" placeholder="البريد" required><input id="pw" type="password" placeholder="كلمة المرور" required><button>دخول</button></form>
+<div id="dash" hidden>
+<h2>مقال</h2>
+<form id="pf"><input id="title" placeholder="العنوان" required maxlength="200"><select id="cat"></select><input id="summary" placeholder="ملخص"><textarea id="body" rows="8" placeholder="المحتوى: كل سطر خطوة"></textarea><label><input id="pub" type="checkbox" style="width:auto"> منشور</label><br><button>حفظ</button><button type="button" id="new">مقال جديد</button></form>
+<h2>المقالات</h2><div id="posts"></div>
+<h2>رسائل التواصل</h2><div id="msgs"></div>
+</div>
+<script>
+const URL_='https://iegnbrtgiocqabphyyco.supabase.co',KEY='sb_publishable_Hu3J5T3oYoQucHoBt_d2sg_jQ2bMQCA';
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let token='',edit=null,posts=[];
+async function api(path,method='GET',body){
+const h={apikey:KEY,'Content-Type':'application/json',Prefer:'return=representation'};if(token)h.Authorization='Bearer '+token;
+const r=await fetch(URL_+path,{method,headers:h,body:body&&JSON.stringify(body),cache:'no-store'});
+const t=await r.text();if(!r.ok)throw new Error(r.status+' '+t);return t?JSON.parse(t):[]}
+const fail=e=>$('st').textContent='حصل خطأ: '+e.message;
+async function load(){
+posts=await api('/rest/v1/posts?select=*&order=id.desc');
+$('posts').innerHTML=posts.map(p=>`<div class="item">${esc(p.title)} — ${p.published?'منشور':'مسودة'}<br><button data-e="${p.id}">تعديل</button><button data-d="${p.id}">مسح</button></div>`).join('');
+const m=await api('/rest/v1/messages?select=*&order=id.desc');
+$('msgs').innerHTML=m.map(x=>`<div class="item">${esc(x.name)} — ${esc(x.email)}<br>${esc(x.message)}<br><button data-m="${x.id}">مسح</button></div>`).join('')||'لا توجد رسائل.'}
+function clear(){edit=null;$('pf').reset()}
+$('login').onsubmit=async e=>{e.preventDefault();$('st').textContent='';try{
+const s=await api('/auth/v1/token?grant_type=password','POST',{email:$('em').value,password:$('pw').value});token=s.access_token;
+$('cat').innerHTML=(await api('/rest/v1/categories?select=*&order=id')).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('login').hidden=true;$('dash').hidden=false;await load()}catch(x){fail(x)}};
+$('pf').onsubmit=async e=>{e.preventDefault();const d={title:$('title').value.trim(),category_id:+$('cat').value,summary:$('summary').value,body:$('body').value,published:$('pub').checked};
+try{const r=await api('/rest/v1/posts'+(edit?'?id=eq.'+edit:''),edit?'PATCH':'POST',d);if(!r.length)throw new Error('لم يتم الحفظ');clear();await load();$('st').textContent='تم الحفظ.'}catch(x){fail(x)}};
+$('new').onclick=clear;
+$('dash').addEventListener('click',async e=>{const {e:ed,d,m}=e.target.dataset;try{
+if(ed){const p=posts.find(x=>x.id==ed);edit=p.id;$('title').value=p.title;$('cat').value=p.category_id;$('summary').value=p.summary;$('body').value=p.body;$('pub').checked=p.published;scrollTo(0,0)}
+if((d||m)&&confirm('تأكيد المسح؟')){await api('/rest/v1/'+(d?'posts':'messages')+'?id=eq.'+(d||m),'DELETE');clear();await load()}}catch(x){fail(x)}});
+</script>
+</body>
+</html>
