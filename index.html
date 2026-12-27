@@ -123,8 +123,7 @@ app.querySelectorAll('.card,h2,article,form:not(.search)').forEach(el=>{el.style
 addEventListener('hashchange',render);render();
 const API='https://iegnbrtgiocqabphyyco.supabase.co/rest/v1/',KEY='sb_publishable_Hu3J5T3oYoQucHoBt_d2sg_jQ2bMQCA';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-fetch(API+'posts?select=title,summary,body,category_id&published=eq.true&order=id.desc',{headers:{apikey:KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(l=>{posts.splice(0,posts.length,...l.map(x=>[esc(x.title),x.category_id,'مقال',esc(x.summary),x.body.split('
-').filter(s=>s.trim()).map(esc)]));render()}).catch(e=>console.warn(e));
+fetch(API+'posts?select=title,summary,body,category_id&published=eq.true&order=id.desc',{headers:{apikey:KEY},cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(l=>{posts.splice(0,posts.length,...l.map(x=>[esc(x.title),x.category_id,'مقال',esc(x.summary),x.body.split('\n').filter(s=>s.trim()).map(esc)]));render()}).catch(e=>console.warn(e));
 addEventListener('submit',async e=>{const f=e.target;if(f.matches('.search')||!f.closest('#app'))return;e.preventDefault();e.stopPropagation();const m=f.querySelector('#msg'),[name,email,message]=[...f.querySelectorAll('input,textarea')].map(i=>i.value.trim());m.textContent='جارٍ الإرسال…';try{const r=await fetch(API+'messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});if(!r.ok)throw 0;f.reset();m.textContent='تم إرسال رسالتك.'}catch{m.textContent='تعذر الإرسال، حاول مرة أخرى.'}},true);
 </script>
 </body>
