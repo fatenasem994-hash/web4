@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magento Araby | مرجعك العربي لتعلم Magento</title>
+<meta name="claude:search" content="Magento Araby is an Arabic right-to-left blog website about Magento and Adobe Commerce. Visitors browse categories, read short tutorials and search articles. Orange and grey design with scroll animations.">
+<meta name="description" content="شروحات ومقالات عربية عن Magento وAdobe Commerce للمبتدئين وأصحاب المتاجر والمطورين.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#f26322;--d:#2b2b33;--g:#f4f4f6;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;color:var(--d);background:var(--w);line-height:1.8}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:#fffffff2;box-shadow:0 2px 12px #0001;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0}
+.logo{font-weight:800;font-size:1.3rem}.logo b{color:var(--o)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{border-bottom:2px solid transparent;transition:.3s}nav a:hover{border-color:var(--o);color:var(--o)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#2b2b33,#4a2a1d,#2b2b33);background-size:200% 200%;animation:bg 10s ease infinite;color:#fff;text-align:center;padding:80px 0}
+.hero h1{font-size:clamp(1.7rem,5vw,3rem);animation:up .8s both}.hero p{animation:up .8s .2s both}
+.hero i{position:absolute;border-radius:24px;background:var(--o);opacity:.18;animation:float 7s ease-in-out infinite}
+input,textarea{font:inherit;width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:10px}
+.search{max-width:520px;margin:24px auto 0;position:relative;animation:up .8s .4s both}
+.btn{background:var(--o);color:#fff;border:0;border-radius:10px;padding:10px 24px;font:inherit;cursor:pointer;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #f2632255}
+section{padding:48px 0}h2{margin-bottom:20px}.alt{background:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{display:block;background:#fff;border:1px solid #eee;border-radius:16px;padding:22px;transition:transform .3s,box-shadow .3s}
+a.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0002;border-color:var(--o)}
+.card span{font-size:2rem}.tag{color:var(--o);font-size:.85rem!important;font-weight:600}
+#app .hero{animation:bg 4s ease infinite;background:linear-gradient(120deg,#2b2b33,#f26322,#7a2e12,#2b2b33);background-size:300% 300%}
+.hero i{opacity:.45;animation-duration:4s}
+.hero .btn{animation:pulse 1.6s infinite}
+.card span:not(.tag){display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #f26322cc}100%{box-shadow:0 0 0 16px #f2632200}}
+footer{background:var(--d);color:#fff;text-align:center;padding:24px}
+form{display:grid;gap:12px;max-width:520px}article{max-width:720px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
+@keyframes bg{50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{top:env(safe-area-inset-top,0px)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:4px;width:0;background:var(--o);z-index:20}
+#up{position:fixed;left:18px;bottom:18px;width:48px;height:48px;border-radius:50%;padding:0;opacity:0;pointer-events:none;z-index:9}#up.on{opacity:1;pointer-events:auto}
+.logo b{display:inline-block;animation:float 2.5s ease-in-out infinite}
+.hero .dot{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;animation:rise 6s linear infinite}
+#type{min-height:2em;color:#ffd2bd;font-weight:600}
+.ticker{overflow:hidden;background:var(--o);color:#fff;padding:10px 0;white-space:nowrap;direction:ltr}
+.ticker div{display:inline-block;animation:slide 18s linear infinite;font-weight:600}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;text-align:center;padding:30px 0}.stats b{display:block;font-size:2.6rem;color:var(--o)}
+a.card{position:relative;overflow:hidden}
+a.card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#f2632233 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s}
+a.card:hover:after{transform:translateX(110%)}
+h2:after{content:"";display:block;width:60px;height:4px;background:var(--o);border-radius:4px;animation:grow 2s ease-in-out infinite alternate}
+@keyframes rise{20%{opacity:.8}to{transform:translateY(-420px);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes grow{to{width:140px}}
+</style>
+</head>
+<body>
+<div id="bar"></div><button class="btn" id="up" aria-label="للأعلى">↑</button>
+<header><div class="wrap"><a class="logo" href="#home">Magento <b>Araby</b></a>
+<nav><a href="#home">الرئيسية</a><a href="#blog">المدونة</a><a href="#cats">الأقسام</a><a href="#about">من نحن</a><a href="#contact">اتصل بنا</a></nav></div></header>
+<main id="app"></main>
+<footer>© 2026 Magento Araby — مرجعك العربي لنظام Magento وAdobe Commerce</footer>
+<script>
+const cats=[
+['🚀','البدء مع Magento','مقدمة، التثبيت، لوحة التحكم، الحسابات والصلاحيات'],
+['📦','المنتجات والكتالوج','إضافة المنتجات، التصنيفات، الأنواع، Attributes'],
+['🏬','إدارة المخزون','الكميات، Sources، الشحن والتوريد، التوافر'],
+['🏷️','التسويق والعروض','قواعد الخصم، الكوبونات، العروض'],
+['🎨','المحتوى والتصميم','الصفحات، الوسائط، تخصيص الواجهة'],
+['👥','إدارة العملاء','الحسابات، المجموعات، البيانات، الطلبات'],
+['🛒','المتجر وتجربة الشراء','الدفع، الشحن، الطلبات، Checkout'],
+['⚙️','النظام والإعدادات','الإعدادات، المستخدمين، الأمان']];
+// [title, category index, type, summary, steps]
+const posts=[
+['ما هو Magento؟ دليل المبتدئين',0,'Tutorials','تعرف على المنصة ولمن تناسب.',['Magento منصة تجارة إلكترونية، ونسختها التجارية هي Adobe Commerce.','تناسب المتاجر ذات الكتالوج الكبير أو المتطلبات الخاصة.','ابدأ بالتعرف على لوحة التحكم ثم أضف منتجاتك.']],
+['إضافة منتج بسيط خطوة بخطوة',1,'How-to Guides','من لوحة التحكم حتى ظهور المنتج في المتجر.',['افتح Catalog ثم Products.','اضغط Add Product واختر Simple Product.','أدخل الاسم وSKU والسعر والكمية.','احفظ وراجع صفحة المنتج.']],
+['إنشاء كوبون خصم',3,'How-to Guides','قاعدة خصم على السلة بكود.',['افتح Marketing ثم Cart Price Rules.','أضف قاعدة جديدة وحدد المتاجر ومجموعات العملاء.','اختر Specific Coupon واكتب الكود.','حدد قيمة الخصم واحفظ ثم جرّب الكود.']],
+['حل مشكلة عدم ظهور التعديلات',7,'Troubleshooting','أول خطوة: تحديث الكاش.',['من System ثم Cache Management حدّث الكاش.','أو نفذ الأمر bin/magento cache:flush.','إذا استمرت المشكلة راجع حالة الفهرسة Index Management.']]];
+const app=document.getElementById('app');
+const sec=(t,h,alt)=>`<section class="${alt?'alt':''} reveal"><div class="wrap"><h2>${t}</h2>${h}</div></section>`;
+const catGrid=()=>`<div class="grid">${cats.map((c,i)=>`<a class="card" href="#cat-${i}"><span>${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p></a>`).join('')}</div>`;
+const list=a=>a.length?`<div class="grid">${a.map(p=>`<a class="card" href="#post-${posts.indexOf(p)}"><span class="tag">${p[2]}</span><h3>${p[0]}</h3><p>${p[3]}</p></a>`).join('')}</div>`:'<p>لا توجد مقالات هنا حتى الآن.</p>';
+let query='';
+function render(){
+const [v,id]=(location.hash.slice(1)||'home').split('-');
+if(v==='blog')app.innerHTML=sec('كل المقالات',list(posts));
+else if(v==='cats')app.innerHTML=sec('الأقسام',catGrid());
+else if(v==='cat'&&cats[id])app.innerHTML=sec(cats[id][1],list(posts.filter(p=>p[1]==id)));
+else if(v==='post'&&posts[id]){const p=posts[id];app.innerHTML=sec(p[0],`<article><p class="tag">${cats[p[1]][1]}</p><p>${p[3]}</p><ol style="padding-inline-start:22px">${p[4].map(s=>`<li>${s}</li>`).join('')}</ol></article>`)+sec('مقالات ذات صلة',list(posts.filter(x=>x!==p).slice(0,3)),1)}
+else if(v==='about')app.innerHTML=sec('من نحن','<p>Magento Araby منصة عربية تبسّط Magento وAdobe Commerce بشروحات عملية وحلول للمشكلات وأخبار التحديثات.</p>');
+else if(v==='contact'){app.innerHTML=sec('اتصل بنا','<form><input required placeholder="الاسم" aria-label="الاسم"><input required type="email" placeholder="البريد الإلكتروني" aria-label="البريد"><textarea required rows="5" placeholder="رسالتك" aria-label="الرسالة"></textarea><button class="btn">إرسال</button><p id="msg"></p></form>');app.querySelector('form').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='نموذج تجريبي: الإرسال غير مفعّل بعد، ورسالتك لم تُرسل.'}}
+else if(v==='search'){const q=query.toLowerCase();app.innerHTML=sec('نتائج البحث',list(posts.filter(p=>p.join(' ').toLowerCase().includes(q))))}
+else{app.innerHTML=`<div class="hero"><i style="width:90px;height:90px;top:30px;right:8%"></i><i style="width:140px;height:140px;bottom:-30px;left:10%;animation-delay:2s"></i><div class="wrap"><h1>تعلّم Magento بالعربي</h1><p>شروحات مبسطة وأدلة عملية لإدارة متجرك الإلكتروني</p><form class="search" id="s"><input required placeholder="ابحث في المقالات…" aria-label="بحث"><button class="btn">بحث</button></form></div></div>`+sec('استكشف الأقسام',catGrid())+sec('أحدث المقالات',list(posts),1);
+document.getElementById('s').onsubmit=e=>{e.preventDefault();query=e.target.querySelector('input').value.trim();location.hash='search'}}
+scrollTo(0,0);fx()}
+let timer;
+function extras(){
+clearInterval(timer);
+app.animate([{opacity:0,transform:'translateX(-40px)'},{opacity:1,transform:'none'}],500);
+const h=app.querySelector('.hero');if(!h)return;
+for(let i=0;i<18;i++){const d=document.createElement('em');d.className='dot';d.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*6}s`;h.append(d)}
+const t=document.createElement('p');t.id='type';h.querySelector('p').after(t);
+const words=['إدارة المنتجات','إدارة المخزون','الكوبونات والعروض','حل المشكلات'];let w=0,c=0,dir=1;
+timer=setInterval(()=>{c+=dir;t.textContent='تعلّم '+words[w].slice(0,Math.max(c,0));if(c>words[w].length+10)dir=-1;if(c<=0){dir=1;w=(w+1)%words.length}},90);
+const names=cats.map(x=>x[0]+' '+x[1]).join('   ✦   ')+'   ✦   ';
+h.insertAdjacentHTML('afterend',`<div class="ticker" aria-hidden="true"><div><span dir="rtl">${names}</span><span dir="rtl">${names}</span></div></div><div class="wrap stats"><div><b data-n="${cats.length}">0</b>أقسام</div><div><b data-n="${posts.length}">0</b>مقالات</div><div><b data-n="${new Set(posts.map(p=>p[2])).size}">0</b>أنواع محتوى</div></div>`);
+app.querySelectorAll('[data-n]').forEach(b=>{let k=0;const id=setInterval(()=>{b.textContent=++k;if(k>=+b.dataset.n)clearInterval(id)},200)})}
+const bar=document.getElementById('bar'),up=document.getElementById('up');
+addEventListener('scroll',()=>{bar.style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+'%';up.classList.toggle('on',scrollY>300)});
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+app.addEventListener('pointermove',e=>{const c=e.target.closest('a.card');if(!c||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${(e.clientX-b.left)/b.width*14-7}deg) rotateX(${7-(e.clientY-b.top)/b.height*14}deg) scale(1.03)`});
+app.addEventListener('pointerout',e=>{const c=e.target.closest('a.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+function fx(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+extras();
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.style.opacity='';
+el.animate([{opacity:0,transform:'translateY(70px) scale(.85)'},{opacity:1,transform:'none'}],{duration:800,delay:n++*130,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'backwards'})})},{threshold:.15});
+app.querySelectorAll('.card,h2,article,form:not(.search)').forEach(el=>{el.style.opacity=0;io.observe(el)})}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
