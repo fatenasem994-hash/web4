@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Magento Araby | مرجعك العربي لتعلم Magento</title>
-<meta name="claude:search" content="Magento Araby is an Arabic right-to-left blog website about Magento and Adobe Commerce. Visitors browse categories, read short tutorials and search articles. Orange and grey design with scroll animations.">
+<title>ماجنتو عربي | مرجعك العربي لتعلم Magento</title>
+<meta name="claude:search" content="ماجنتو عربي is an Arabic right-to-left blog website about Magento and Adobe Commerce. Visitors browse categories, read short tutorials and search articles. Orange and grey design with scroll animations.">
 <meta name="description" content="شروحات ومقالات عربية عن Magento وAdobe Commerce للمبتدئين وأصحاب المتاجر والمطورين.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -60,10 +60,10 @@ h2:after{content:"";display:block;width:60px;height:4px;background:var(--o);bord
 </head>
 <body>
 <div id="bar"></div><button class="btn" id="up" aria-label="للأعلى">↑</button>
-<header><div class="wrap"><a class="logo" href="#home">Magento <b>Araby</b></a>
+<header><div class="wrap"><a class="logo" href="#home">ماجنتو <b>عربي</b></a>
 <nav><a href="#home">الرئيسية</a><a href="#blog">المدونة</a><a href="#cats">الأقسام</a><a href="#about">من نحن</a><a href="#contact">اتصل بنا</a></nav></div></header>
 <main id="app"></main>
-<footer>© 2026 Magento Araby — مرجعك العربي لنظام Magento وAdobe Commerce</footer>
+<footer>© 2026 ماجنتو عربي — مرجعك العربي لنظام Magento وAdobe Commerce</footer>
 <script>
 const cats=[
 ['🚀','البدء مع Magento','مقدمة، التثبيت، لوحة التحكم، الحسابات والصلاحيات'],
@@ -91,7 +91,7 @@ if(v==='blog')app.innerHTML=sec('كل المقالات',list(posts));
 else if(v==='cats')app.innerHTML=sec('الأقسام',catGrid());
 else if(v==='cat'&&cats[id])app.innerHTML=sec(cats[id][1],list(posts.filter(p=>p[1]==id)));
 else if(v==='post'&&posts[id]){const p=posts[id];app.innerHTML=sec(p[0],`<article><p class="tag">${cats[p[1]][1]}</p><p>${p[3]}</p><ol style="padding-inline-start:22px">${p[4].map(s=>`<li>${s}</li>`).join('')}</ol></article>`)+sec('مقالات ذات صلة',list(posts.filter(x=>x!==p).slice(0,3)),1)}
-else if(v==='about')app.innerHTML=sec('من نحن','<p>Magento Araby منصة عربية تبسّط Magento وAdobe Commerce بشروحات عملية وحلول للمشكلات وأخبار التحديثات.</p>');
+else if(v==='about')app.innerHTML=sec('من نحن','<p>ماجنتو عربي منصة عربية تبسّط Magento وAdobe Commerce بشروحات عملية وحلول للمشكلات وأخبار التحديثات.</p>');
 else if(v==='contact'){app.innerHTML=sec('اتصل بنا','<form><input required placeholder="الاسم" aria-label="الاسم"><input required type="email" placeholder="البريد الإلكتروني" aria-label="البريد"><textarea required rows="5" placeholder="رسالتك" aria-label="الرسالة"></textarea><button class="btn">إرسال</button><p id="msg"></p></form>');app.querySelector('form').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='نموذج تجريبي: الإرسال غير مفعّل بعد، ورسالتك لم تُرسل.'}}
 else if(v==='search'){const q=query.toLowerCase();app.innerHTML=sec('نتائج البحث',list(posts.filter(p=>p.join(' ').toLowerCase().includes(q))))}
 else{app.innerHTML=`<div class="hero"><i style="width:90px;height:90px;top:30px;right:8%"></i><i style="width:140px;height:140px;bottom:-30px;left:10%;animation-delay:2s"></i><div class="wrap"><h1>تعلّم Magento بالعربي</h1><p>شروحات مبسطة وأدلة عملية لإدارة متجرك الإلكتروني</p><form class="search" id="s"><input required placeholder="ابحث في المقالات…" aria-label="بحث"><button class="btn">بحث</button></form></div></div>`+sec('استكشف الأقسام',catGrid())+sec('أحدث المقالات',list(posts),1);
